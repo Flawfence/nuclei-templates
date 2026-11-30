@@ -1,0 +1,110 @@
+id: cacti-guest-4http2shell-flawfence
+
+info:
+  name: Cacti 1.2.x - Guest Account Enabled, Unauthenticated RCE Chain "4HTTP2SHELL" (no CVE)
+  author: Flawfence
+  severity: medium
+  description: |
+    Passive, NON-DESTRUCTIVE exposure check for "4HTTP2SHELL" (first published as
+    "4HTTP2ROOT"), an unauthenticated remote code execution chain in Cacti published with a
+    working exploit by the researcher "ek0ms savi0r" on 26 November 2026, without prior
+    report to the project. No CVE identifier and no official CVSS score exist at the time of
+    writing.
+
+    Public analyses describe four requests: the Cacti guest account saves a crafted value in
+    a numeric display preference (auth_profile.php, update_data) that Cacti stores without
+    checking it is an integer, the graph view later builds an SQL LIMIT clause from it
+    (second-order injection), the injection rewrites a poller command, and the real-time
+    graph (graph_realtime.php) runs it as the web server account. It needs the GUEST account
+    ENABLED (setting "Guest User" in Authentication, off by default). Confirmed vulnerable by
+    the researcher: Cacti 1.2.31. A fix (pull request 9013, "protect profile changes and
+    validate graph pagination on 1.2.31") was merged on 28 November 2026 in the 1.2.31
+    maintenance branch WITHOUT a version bump.
+
+    THE CHAIN IS NEVER APPROACHED, ON PURPOSE. The template sends one unauthenticated GET
+    request per path prefix (root, then /cacti/): graph_view.php, which a Cacti with guest
+    access serves as the guest, version included, and which otherwise shows the login form.
+    It sends no POST, never touches auth_profile.php and stores no value in any
+    setting. Never add a write to the preferences "to confirm": that is the first step of the
+    chain.
+
+    Matchers:
+      - cacti-1.2.31-guest-enabled: version 1.2.31 and guest access served;
+      - cacti-1.2.x-older-guest-enabled: version 1.2.0 to 1.2.30 and guest access served.
+
+    Known limits. The version cannot tell a patched 1.2.31 from an unpatched one: the fix
+    changes no version number, so a match is a CANDIDATE, not a vulnerable host (the same
+    reading as the nfs2root template). Older 1.2.x releases are not confirmed by the
+    researcher; on a lab, 1.2.30 accepts the guest write that pull request 9013 refuses with
+    a 403, but the rest of the chain was not replayed there. The version line can be hidden
+    by a reverse proxy or a custom theme, in which case nothing is reported. Finish the check
+    on the host: guest access in Console > Configuration > Settings > Authentication, and
+    the presence of pull request 9013 in the code.
+
+    Validated with nuclei -validate and on a Docker lab (Cacti from the upstream tarballs,
+    MariaDB 11, PHP 8.4):
+      - 1.2.31, guest enabled: cacti-1.2.31-guest-enabled;
+      - 1.2.31, guest disabled: silent (login form);
+      - 1.2.31 with pull request 9013, guest enabled: cacti-1.2.31-guest-enabled
+        (indistinguishable by version, documented limit);
+      - 1.2.30, guest enabled: cacti-1.2.x-older-guest-enabled;
+      - 1.2.31 under /cacti/, guest enabled: cacti-1.2.31-guest-enabled;
+      - Apache without Cacti: silent.
+  reference:
+    - https://github.com/ekomsSavior/Sad-Girls-0day-Club/tree/main/4http2shell
+    - https://github.com/Cacti/cacti/pull/9013
+    - https://watchtowr.com/intelligence/4http2root-cacti-zero-day-faq/
+    - https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/
+    - https://labs.cloudsecurityalliance.org/research/csa-research-note-cacti-4http2shell-monitoring-plane-zero-da/
+  metadata:
+    verified: true
+    max-request: 2
+    vendor: cacti
+    product: cacti
+    shodan-query: http.title:"Login to Cacti"
+    fofa-query: title="Login to Cacti"
+  tags: cacti,4http2shell,exposure,guest,rce,zero-day
+
+# UNE lecture GET par préfixe (racine, puis /cacti/), jamais d'écriture : graph_view.php sans
+# cookie. Un Cacti dont le compte invité est actif ouvre une session invité et rend la vue
+# des graphes (conteneur « cactiContent », variable « var cactiVersion='x.y.z' », pas de
+# formulaire « login_username ») ; sinon il rend le formulaire de connexion. Le même corps
+# donne donc l'état de l'invité ET la version. Ne pas remplacer ce contrôle par un titre de
+# page : il suit la langue de l'interface.
+http:
+  - raw:
+      - |
+        GET /{{prefix}}graph_view.php HTTP/1.1
+        Host: {{Hostname}}
+
+    payloads:
+      prefix:
+        - ""
+        - "cacti/"
+    attack: batteringram
+    stop-at-first-match: true
+
+    matchers:
+      - type: dsl
+        name: cacti-1.2.31-guest-enabled
+        dsl:
+          - 'status_code == 200'
+          - 'contains(body, "cactiContent") && !contains(body, "login_username")'
+          - 'regex("var cactiVersion=.1\.2\.31.;", body)'
+        condition: and
+
+      - type: dsl
+        name: cacti-1.2.x-older-guest-enabled
+        dsl:
+          - 'status_code == 200'
+          - 'contains(body, "cactiContent") && !contains(body, "login_username")'
+          - 'regex("var cactiVersion=.1\.2\.([0-9]|[12][0-9]|30).;", body)'
+        condition: and
+
+    extractors:
+      - type: regex
+        name: cacti-version
+        part: body
+        group: 1
+        regex:
+          - "var cactiVersion='([0-9.]+)';"
