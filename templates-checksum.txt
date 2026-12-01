@@ -88,7 +88,7 @@ cloud/aws/cloudtrail/cloudtrail-public-buckets.yaml:1e2204fc3858cca73ddc980275c7
 cloud/aws/cloudtrail/cloudtrail-s3-bucket-logging.yaml:71bcf5a36b7d324463a4206676dce7d1d327db21
 cloud/aws/cloudtrail/s3-object-lock-not-enabled.yaml:66cefedfd9f9d62cd45a37b4e68cdbf846819b61
 cloud/aws/cloudwatch/cw-alarm-action-set.yaml:dcafad6d4ecf376c2dcd462aa0f6e18c80317921
-cloud/aws/cloudwatch/cw-alarms-actions.yaml:fef08c874b4db12403ab5241c660a851f727c70c
+cloud/aws/cloudwatch/cw-alarms-actions.yaml:c7952c662e60fbe4b5337156b3cee05b84a31d40
 cloud/aws/dms/dms-multi-az.yaml:5a511dc2cd90a9ce03a932824d948bb9e806289a
 cloud/aws/dms/dms-public-access.yaml:5410405002f5ffc4617e0a222da85ea1f00f25b6
 cloud/aws/dms/dms-version-upgrade.yaml:23ee1abf198b4d1ec1ab428578beec30f1a3481d
@@ -179,7 +179,7 @@ cloud/aws/route53/route53-dns-query-disabled.yaml:e4ef0e0072d87c5a76cdbf565a7eeb
 cloud/aws/route53/route53-dnssec-signing-disabled.yaml:21a719474adccbac1ff3d2cc5974f83adbdc010e
 cloud/aws/s3/s3-access-logging.yaml:15ce2d85045885efc7c0323ccd3a9d2809859732
 cloud/aws/s3/s3-auth-fullcontrol.yaml:8b941b22f4db5c823fa22b1b0469abcf4ae61e54
-cloud/aws/s3/s3-bucket-key.yaml:d89341fb4d245c35f165b3b9c1dd18206f292470
+cloud/aws/s3/s3-bucket-key.yaml:b14ae8be2830eb92fe98912fa24e2d32a1096fb1
 cloud/aws/s3/s3-bucket-policy-public-access.yaml:a8cef3433d44a2af9f7a95d307c8a5e79013cd4b
 cloud/aws/s3/s3-mfa-delete-check.yaml:143836945e4a4b8669837e408a86f2b3cb2a1822
 cloud/aws/s3/s3-public-read-acp.yaml:7e74a675df0e432d328fa1d872e1372b8e720a8f
@@ -550,7 +550,7 @@ cloud/gcp/resourcemanager/gcloud-org-vpc-peering.yaml:ad73083ba95b5aa55388cb37aa
 cloud/gcp/resourcemanager/gcloud-org-vpn-peer-ips.yaml:f94f1ac1f7d7a1cbde415452381ab8e04ad163bc
 cloud/gcp/resourcemanager/gcloud-org-workload-identity.yaml:1fe1bf2b5b23a43fbb667f2c52abd27c0d2bbe7f
 cloud/gcp/run/gcloud-run-services-user-labels-missing.yaml:e0f9a951d74b2304cbd789722dc7b707f67a1ed2
-cloud/gcp/sql/gcloud-mysql-local-infile-enabled.yaml:03ef0ac389953acfc938c2ec522bd8bba39aa85d
+cloud/gcp/sql/gcloud-mysql-local-infile-enabled.yaml:c61e6fd5908752e91be63049ddf6c907f14985a4
 cloud/gcp/sql/gcloud-mysql-pitr-disabled.yaml:ed0ac9228f7b25e62f7747bbfc3b7d339a407bf1
 cloud/gcp/sql/gcloud-mysql-slowquerylog-disabled.yaml:bb4afffec811cc643c8eaa4a1ed628be7612a372
 cloud/gcp/sql/gcloud-pg-log-error-verbosity-flag-not-configured.yaml:b8d7068b4b02d7a267a6ebacf0d2d08f54887e3e
@@ -981,8 +981,8 @@ code/windows/enumeration/unquoted-service-paths.yaml:2663d300b15940f45ad54d0e731
 code/windows/enumeration/weak-service-binary-permissions.yaml:8780198c798f69ccf2a8ae801d53f558f1909e8c
 code/windows/get-stored-credentials-cmdkey.yaml:0355b4ae1b0a1fdac60cea737538510bdebe6382
 contributors.json:2f5b14e6c7656a7e0ba252b98f92df058186148b
-cves.json:549f3c8c5c18cb29dd2ebf5e9b3429d80ca0aed3
-cves.json-checksum.txt:6cee377d5ef9ebdaee9a1f1935b68d9efedc8973
+cves.json:6fb03388d2a74737fd77e5efb3f4cc01ececd37e
+cves.json-checksum.txt:cfc0cf4014616365732736851d52e559670d2809
 dast/ai/ai-code-execution.yaml:22499b9349751bc0841e3c87a9ad36f17d98c565
 dast/ai/ai-data-exfiltration.yaml:7c3b8514ff64b5ba6737ee77bf3c71a074e9540c
 dast/ai/ai-prompt-injection.yaml:509eeec9e6458911087a2f93e2358a4b5e285429
@@ -6091,6 +6091,7 @@ http/cves/2025/CVE-2025-71243.yaml:2bcc162808a0d226e3164a57c16a82ef105af0a4
 http/cves/2025/CVE-2025-71257.yaml:dae17d49e3b7ec183ae176d864eefe97cc59237d
 http/cves/2025/CVE-2025-71258.yaml:6617fd9206b46d757ad4acf008009c703b6bef33
 http/cves/2025/CVE-2025-71259.yaml:8ca77f5bbc580a864285d3aa3d2a79c34814fbac
+http/cves/2025/CVE-2025-71284.yaml:c417c08399801de86b2ce62b4ee5a88bd4e08835
 http/cves/2025/CVE-2025-71324.yaml:eda307f815e8f84a1f06a87023c74c52a6a4b101
 http/cves/2025/CVE-2025-71334.yaml:3dc8513e61c938be36f81e6d5e1833f84e043e04
 http/cves/2025/CVE-2025-7160.yaml:2cc498a1a5ec50476349f173d088664a0f01b193
@@ -6200,6 +6201,7 @@ http/cves/2026/CVE-2026-119302.yaml:57e5b4bf57a7931fe67ee05ca66b232c773d99d0
 http/cves/2026/CVE-2026-119485.yaml:e25fdcf002bb48336aba551d48aae663c7cc43e3
 http/cves/2026/CVE-2026-119495.yaml:fd4f882896839344bb970331e99a5c879360f936
 http/cves/2026/CVE-2026-119757.yaml:0fe3823f33125a88fe25e488e130faccf7335181
+http/cves/2026/CVE-2026-119977.yaml:169d4c84097b1eaba6f4366ecf51feb550ac51dc
 http/cves/2026/CVE-2026-120201.yaml:783c2ef011fefad570b6920a4d8e87e8a1e239cb
 http/cves/2026/CVE-2026-120409.yaml:c751c1484265185ca0cf5bf9cd62cea7bbb3efb2
 http/cves/2026/CVE-2026-120413.yaml:7640ecd6729d0f3c38800b49d9639d386249dbfd
@@ -6242,14 +6244,17 @@ http/cves/2026/CVE-2026-129014.yaml:a41f36c62cb55f5ad1fd67ed58b4b388949b92f0
 http/cves/2026/CVE-2026-129020.yaml:883b80fdddf6ccb61c80c6d0c197ef60a66ce1b7
 http/cves/2026/CVE-2026-129131.yaml:1d588889474a98b893ff910b10c26ab61d0c2cce
 http/cves/2026/CVE-2026-129243.yaml:caf8c230caee17b82c3d26b7e1abb3eeb2edebfd
+http/cves/2026/CVE-2026-129244.yaml:a038ade0574567cd121d5fddf7a29bf500f97894
 http/cves/2026/CVE-2026-129448.yaml:d8fd91d78cd559243d4df263a22eef5b0c31e312
 http/cves/2026/CVE-2026-129484.yaml:98a31f16c6b39f8112e7f114e2fdba5e58ada860
 http/cves/2026/CVE-2026-1296.yaml:adb6cb7995641ad4761ceb528191c5a3e306b2fb
 http/cves/2026/CVE-2026-12970.yaml:78f5ab703df3b8f4ebe2adbf026744b1c3f892c6
 http/cves/2026/CVE-2026-13001.yaml:1b6594b9719aa155eb1276db93f1c283400ed4dd
 http/cves/2026/CVE-2026-130352.yaml:1dd9dcc5cd25826efcd766389a7e06dc0af11ba6
+http/cves/2026/CVE-2026-130353.yaml:7af0bd56c2e8bfe77fdfb76ca204977df4e69394
 http/cves/2026/CVE-2026-1306.yaml:6f7ef149c2e24cd4e0349ee780deb4456735462a
 http/cves/2026/CVE-2026-130765.yaml:7971bb2e6bd9ef5edf1ff024778e1a0ad51de2af
+http/cves/2026/CVE-2026-130841.yaml:b126abb5c24c7fa6e21ad0596ae66e3f56969dac
 http/cves/2026/CVE-2026-1314.yaml:883f164accb9d979368de91f29910adcf73c0363
 http/cves/2026/CVE-2026-13147.yaml:078159309ec663f86727d97cabe7744cd98b0eb7
 http/cves/2026/CVE-2026-13153.yaml:f0d7a387fd9975fedc977e4a121f1de5e8e41eae
@@ -6345,6 +6350,7 @@ http/cves/2026/CVE-2026-23744.yaml:71a414e99f83c0031039bc02155c9b1adbbc3cfd
 http/cves/2026/CVE-2026-23760.yaml:4608d054452edc6f0754ae59f69e9912c32d829b
 http/cves/2026/CVE-2026-23794.yaml:b71c7b18f3c4dc5960e4dc3595b7988faa5883fb
 http/cves/2026/CVE-2026-24124.yaml:68277812d2eff73860b43b788927ecb113695b25
+http/cves/2026/CVE-2026-24127.yaml:dc8e04abf6c5822746e7690323b0fd9fe27f72c8
 http/cves/2026/CVE-2026-24128.yaml:8a76cd16b20c811e9ef395a44213af763381792f
 http/cves/2026/CVE-2026-2413.yaml:4412b5b33b0884ba27710efa5a7c36b4ed5fe3e2
 http/cves/2026/CVE-2026-2416.yaml:f08ca5a5b010214df62c9af4194e68f2edf660ea
@@ -6477,6 +6483,7 @@ http/cves/2026/CVE-2026-34605.yaml:0c53d0d654a6bdca903b30e7ae089a62befc83a5
 http/cves/2026/CVE-2026-34847.yaml:5d434c395ef554bec2563870477c046857b2bcc3
 http/cves/2026/CVE-2026-34885.yaml:2263ad9c81d490d62617dfe93e187320fd2847bc
 http/cves/2026/CVE-2026-34908.yaml:e925d63b18b69c3b248055e3a441d772f5461303
+http/cves/2026/CVE-2026-34909.yaml:958bc58a1800e11abdd410a57e86e24be2a7cd51
 http/cves/2026/CVE-2026-34910.yaml:fef4217150ec441f87335a8231e39f3739bb45ea
 http/cves/2026/CVE-2026-34976.yaml:7132eae40a3d573df67c155d0f5bc511ff6f2434
 http/cves/2026/CVE-2026-35029.yaml:342fdcb72000292cc442b1cb9305e0b5310a9e15
@@ -6512,6 +6519,7 @@ http/cves/2026/CVE-2026-40281.yaml:d29d5404b8a56e3608d611d4509a0e6e202ec1f5
 http/cves/2026/CVE-2026-40293.yaml:6c892885cc4bb55ea3a7e2a5c2fe07cdb3fd1e04
 http/cves/2026/CVE-2026-40308.yaml:5293aea1dfc2a30e560bfbd304d68103238067e0
 http/cves/2026/CVE-2026-40466.yaml:4a7eb94db3d698df3d33614c46d72dc4060c26d9
+http/cves/2026/CVE-2026-40498.yaml:0c14032a4ee0217da335aea2afa26a430dbdc4e8
 http/cves/2026/CVE-2026-4060.yaml:1243596c9326b5dbcc138dba26f6f1f99a1f2971
 http/cves/2026/CVE-2026-40878.yaml:de52d0845cce80ef93cab1adb95ca1110fece544
 http/cves/2026/CVE-2026-40887.yaml:c04dd6724b35362024b7307cdfda2f998e3681f4
@@ -6525,7 +6533,7 @@ http/cves/2026/CVE-2026-41428.yaml:f90b2807d17e3bd65282dc81277e1c99c207d351
 http/cves/2026/CVE-2026-41432.yaml:5eed508f76e8ccaa994ae16328768bd0a8569337
 http/cves/2026/CVE-2026-41452.yaml:ad7c577f739b1effd988e0ac44d0d209afcaa051
 http/cves/2026/CVE-2026-41456.yaml:0ff9ef6f5fb52ed82acf9a68cc7dfa50fa2186d3
-http/cves/2026/CVE-2026-41473.yaml:3b4b08f5dffef50dea0c5021551c909f4178c96b
+http/cves/2026/CVE-2026-41473.yaml:c4ddcbc979b4567865943c5b6079a37daad090a2
 http/cves/2026/CVE-2026-41492.yaml:863e53ebb5f051523282b1d734352528f843efb5
 http/cves/2026/CVE-2026-41640.yaml:0b5aad88ffc8dfe8871f974bc2d15b2b23a33938
 http/cves/2026/CVE-2026-41641.yaml:0870c3b5259a6affeb80e39b0be137ca3168865d
@@ -6552,6 +6560,7 @@ http/cves/2026/CVE-2026-42796.yaml:e68902a979a601ae379a1ec8a0df7aa5236f75c8
 http/cves/2026/CVE-2026-42878.yaml:1f4f9f5d50fb489b6f7c8afc78106f0833b511e2
 http/cves/2026/CVE-2026-42897.yaml:fa4d87b14ead5895179b8eeae47c6b36d4c4c0dc
 http/cves/2026/CVE-2026-43644.yaml:22686603aae3b5836bdcae779e0a2fcf125ee6e1
+http/cves/2026/CVE-2026-44025.yaml:6fbfceba591a13a182f1d444b483d7dc23f8ea72
 http/cves/2026/CVE-2026-44177.yaml:7d102c63b49201722bdb8af10e3f6389cb85b4a9
 http/cves/2026/CVE-2026-44262.yaml:3e624d007b5b63aa9fe3c36224323bef608a279e
 http/cves/2026/CVE-2026-44338.yaml:c22f4f44f488b2e24e58ec8a9343ee84a80d8070
@@ -6756,6 +6765,7 @@ http/cves/2026/CVE-2026-77606.yaml:a125313326cb0fbf73cde7d70be0c34340b36ab0
 http/cves/2026/CVE-2026-77608.yaml:34eb7b1582494de8396f4fd7575556c0bfe4255a
 http/cves/2026/CVE-2026-77610.yaml:19a9dc524ee508d6647d128accf37c5f06f4ed93
 http/cves/2026/CVE-2026-77616.yaml:d9aa2f23c4320728e62fb3fa4b780fb2f1c77c38
+http/cves/2026/CVE-2026-77770.yaml:4e7413f107d813331a405e407e1eee6b8ef17097
 http/cves/2026/CVE-2026-77806.yaml:00fa8c7fea1995b3115628b1ef51627ff0a543b8
 http/cves/2026/CVE-2026-7798.yaml:cef6ca814f40b8e4bb1f761aec3a1c54e2c72d5f
 http/cves/2026/CVE-2026-7873.yaml:91dab0a509874aa42c5586fc03ad8774aeea7ad9
@@ -6904,6 +6914,7 @@ http/default-logins/brickcom-camera-default-login.yaml:f200af8073b0aab4a02e7c7e3
 http/default-logins/bwapp/bwapp-default-login.yaml:94e9b558eda63cd217e07402a5da73069be6214d
 http/default-logins/caimore/caimore-default-login.yaml:602f369d731824bc4a1225d0f4d74640252d6210
 http/default-logins/caldera/caldera-default-login.yaml:3d41a6806aea21089f4b53315da4168583f09f64
+http/default-logins/calibre-web/calibre-web-default-login.yaml:bf3919a76590b0be2da14326ff030f8906b6feec
 http/default-logins/camaleon/camaleon-default-login.yaml:8d57fbbf6fd3a7da1f51867da124bbb7510cd5dc
 http/default-logins/cambium-networks/cambium-networks-default-login.yaml:05acde6230ad5b4b019143ddb64525f790d85b78
 http/default-logins/camunda/camunda-default-login.yaml:e8fee2ad48657e9e9d9d618e922a5166c58d2251
@@ -6950,6 +6961,7 @@ http/default-logins/emqx/emqx-default-login.yaml:18c4907e5afeeb1f53ce5d31f98adb0
 http/default-logins/engenius/engenius-default-login.yaml:8f1902bf93fbb0e65c02c730a9c2a57554ee382e
 http/default-logins/erp/erpnext-default-login.yaml:5ff4a967eab106de967622c5973950ef3ea378b3
 http/default-logins/esafenet-cdg-default-login.yaml:dcf044e62a2f7d261f73a670758bb28769acff3c
+http/default-logins/espocrm/espocrm-default-login.yaml:23a78fbda310671efd72f0b5bb42b6f27255b44e
 http/default-logins/eurotel/etl3100-default-login.yaml:ca99537ba29ab2b51cbd7a607c3ca49155dfd7fd
 http/default-logins/exacqvision/exacqvision-default-login.yaml:af2205243eade971516aa851af4ae22f821f9fb6
 http/default-logins/feiyuxing/feiyuxing-default-login.yaml:07a9384434386b2f87dcbfd5158956a83c10d903
@@ -7137,6 +7149,7 @@ http/default-logins/structurizr/structurizr-default-login.yaml:c3424556c37deae18
 http/default-logins/supermicro/supermicro-default-login.yaml:f9055e9af92ebb2d3ad79d7eb31fa1f1121cff32
 http/default-logins/symetrix/symetrix-default-login.yaml:0475872be35cf3e213e00ad94ea090e3105aaf42
 http/default-logins/szhe/szhe-default-login.yaml:e35079c74e849a6d074401824929117460cf59ff
+http/default-logins/tdengine/tdengine-default-login.yaml:2e16a0184330ff564514b3232a33fae177ac0ad0
 http/default-logins/technitium/technitium-dns-server-default-login.yaml:64a892aca64b914676ddee1b05d8c053ea216dbb
 http/default-logins/timekeeper/timekeeper-default-login.yaml:1d6ce8dc88c774275a3d5542733b38e5aa0a01f8
 http/default-logins/tiny-file-manager-default-login.yaml:ce584c0904fc3c354a3d91aa855f77384eb24473
@@ -7279,6 +7292,7 @@ http/exposed-panels/argocd-login.yaml:b33566bdcb79c22552ccda794cd06f09558d7ddb
 http/exposed-panels/arize-phoenix-panel.yaml:8d403d5c05d3cecb57c634aa54cb39c5c604387e
 http/exposed-panels/array-networks-ssl-vpn-panel.yaml:d1cd96d4169deb87790938b884bb131f30d38fe9
 http/exposed-panels/arris-modem-detect.yaml:75bc572555d2f2ac7110379fbed4a7bf283b019c
+http/exposed-panels/artex-panel.yaml:9cc1e6d931320b97f8e7ac1cad711263146dffd2
 http/exposed-panels/arthas-web-console.yaml:118ee752a5cc3d057e828648d344287b26a349bf
 http/exposed-panels/aruba-airwave-panel.yaml:d88d632026b4498095ee78f1f26bad1fa4b016ed
 http/exposed-panels/aruba-via-vpn-panel.yaml:7d0268826739329ac187b7937d7a4e7488d1dce4
@@ -9767,6 +9781,7 @@ http/misconfiguration/collectd-exporter-metrics.yaml:8f069259959bf9cd0f1ffec7825
 http/misconfiguration/command-api-explorer.yaml:0a93fbdd1cbe77d1a368d2d69b258d728d488a2c
 http/misconfiguration/confluence/confluence-oauth-admin.yaml:979dd37069ff05e0127fea2901919dae74fb97ba
 http/misconfiguration/confluence-dashboard.yaml:29dece425e20199d0bd6b931ba8fbba006dffa5f
+http/misconfiguration/confluent-schema-registry-unauth.yaml:dd82b766922fa472b2e1aa42a3648e4d8e5e13ff
 http/misconfiguration/cookies-without-httponly.yaml:fc91e08cf60ca140d99fc4c19854eebfcde86012
 http/misconfiguration/cookies-without-secure.yaml:58f334a76d0a810a47865f62aacb929cb3baa5cb
 http/misconfiguration/coolify-register-account.yaml:73e24f6762eff5881038027e04a5b31093368a46
@@ -9859,6 +9874,7 @@ http/misconfiguration/gitlist-disclosure.yaml:c18b29bba8d25a70ef1cbbfdade370a2ed
 http/misconfiguration/glitchtip/glitchtip-public-signup.yaml:0e76c09a28d05102959c482e0cb34f2171db9880
 http/misconfiguration/global-traffic-statistics.yaml:8525f424fc8a5dd05fc9926cf3316a13237accd5
 http/misconfiguration/glpi-directory-listing.yaml:5b0e9b3480202befeb00afd1a71df29bbeed5bf5
+http/misconfiguration/go2rtc-unauth.yaml:8ac9eaec6489b1f410ea60813faa2d066c69f370
 http/misconfiguration/gocd/gocd-cruise-configuration.yaml:7f6f0bf9d0c230a9e27bb6cdc16d2de13326aaf0
 http/misconfiguration/gocd/gocd-encryption-key.yaml:141b92e7e2f25280d300b63dda8c4f31aeedcbb8
 http/misconfiguration/gocd/gocd-unauth-dashboard.yaml:f4ff7fcbcffd5d760c8a7b30b3ab9ca6286f5b02
@@ -9998,6 +10014,7 @@ http/misconfiguration/installer/invicti-enterprise-installer.yaml:a3c5e9799a88eb
 http/misconfiguration/installer/invoice-ninja-installer.yaml:5251c93ec11bafbe090be67e1c8a14faa0143402
 http/misconfiguration/installer/itflow-unfinished-installation.yaml:d4fb7ccd0e1521c90c780822c33ebaf58f5aa955
 http/misconfiguration/installer/jackett-installer.yaml:6a866a1c696747df2dcda0eef8e9476df361b87b
+http/misconfiguration/installer/jellyfin-installer.yaml:55f970d30d524923de16fb18439df39e7182712f
 http/misconfiguration/installer/jfa-go-installer.yaml:f81dabca34bfc15c8740100bd215391d36a01bf5
 http/misconfiguration/installer/jira-setup.yaml:2c7956b7896c171f4033cdea9903a2f53ee64aad
 http/misconfiguration/installer/joomla-installer.yaml:e2497dbe3148e5c08616354a75fbd8778c0ecd75
@@ -10020,6 +10037,7 @@ http/misconfiguration/installer/mantisbt-installer.yaml:62e19da45dc23acf7c2531fe
 http/misconfiguration/installer/matomo-installer.yaml:d5a8bf9d6ea4628799c742d5cc11ab967494ea49
 http/misconfiguration/installer/mautic-installer.yaml:3cdcdc9cb92701b99f15f0e49fb9194d4f75aeea
 http/misconfiguration/installer/mcloud-installer.yaml:99c5cdf48030f42b24a7234798746efe5315e3ce
+http/misconfiguration/installer/mediawiki-installer.yaml:d4e02f0a5cab0f62c4e2711898e97ec0939689ff
 http/misconfiguration/installer/metabase-installer-exposure.yaml:26529f53d705fc1f39aceb9f0324b8ca932864a1
 http/misconfiguration/installer/metaview-explorer-installer.yaml:dc690bae84fdf2fc66dacf0a4f93d2d934fceb59
 http/misconfiguration/installer/microweber-install.yaml:a4b6545227298259202984ce1add1327b3265162
@@ -10083,6 +10101,7 @@ http/misconfiguration/installer/sabnzbd-installer.yaml:487d58dbcf5d751c2e2451021
 http/misconfiguration/installer/saltbo-zpan-installer.yaml:2a1e4e3b44d71d30c7668df8acd747c2ef486ee6
 http/misconfiguration/installer/server-monitor-installer.yaml:68df21495439a1c5d0e0b16ffad3e0bf4992d626
 http/misconfiguration/installer/setup-github-enterprise.yaml:ed4d5a5d1d084cdea9eabc7b6c8b237eae625984
+http/misconfiguration/installer/shaarli-installer.yaml:237224fb59e735d5ea50fecd0c9b80801a64a2c6
 http/misconfiguration/installer/shopify-app-installer.yaml:459c5f260b914d9a66158ac11aacc304128915e8
 http/misconfiguration/installer/shopware-installer.yaml:a010ec011e2b18fa7e0121ae07cfb2488a99dce9
 http/misconfiguration/installer/smf-installer.yaml:feb108d80386c38f1465837a258c06132b2642ff
@@ -10105,6 +10124,7 @@ http/misconfiguration/installer/tiny-rss-installer.yaml:56c28cec3b0cee13034bfccb
 http/misconfiguration/installer/totolink-installer.yaml:5808086aa4381c1893d5cd2d69a7eaa4d6ac3126
 http/misconfiguration/installer/trilium-notes-installer.yaml:8617efb99638f3f496154928e40bdb7224f99707
 http/misconfiguration/installer/turbo-website-installer.yaml:39b27e76c24a2c6e5ea12b0078a781ecd88d00d8
+http/misconfiguration/installer/typecho-installer.yaml:978d5103e13d10f11af9133ac1ff45b830541760
 http/misconfiguration/installer/typo3-installer.yaml:3cfb4aa7dffa525d89c3ce61edbdcb8f6fd516b6
 http/misconfiguration/installer/ubersmith-installer.yaml:aa6533af68278a0b4f0999ee45e7bc4705f6a99b
 http/misconfiguration/installer/umbraco-installer.yaml:24101b4fccbe9f84f8310c48653c3cbdfa63cbac
@@ -12563,6 +12583,7 @@ http/technologies/sharry-detect.yaml:b5ebed7927a6f8c4a18d98d384f06105ad969413
 http/technologies/shellhub-detect.yaml:14e853e7aed198e294bad386714d8904e8a432b3
 http/technologies/shibboleth-detect.yaml:bbe97c259297748491dd2437075385c6c1ae34d8
 http/technologies/shiro-detect.yaml:217b935b5d88e45ec36d217bacca4bc6279bb6d6
+http/technologies/shopfast-detect.yaml:e2976b0a46ae596d27812713aacc16dd892fce59
 http/technologies/shopify-detect.yaml:3fa21e8e1cf4c881aa8ae8c1b2afe5fdc0cdfdb7
 http/technologies/shopizer-detect.yaml:50a4b898d79fc654d39b05879258547ca9199397
 http/technologies/shopware-detect.yaml:83f3f9e86b2ee7fe7decec4eab69aa47c425ff13
@@ -14674,7 +14695,7 @@ ssl/tls-version.yaml:396e167fe4dc47cc31a3823287f767ac4ba3ed6d
 ssl/untrusted-root-certificate.yaml:bc78917f6ed97df44ec66fd168e6d3d51f2050a9
 ssl/weak-cipher-suites.yaml:a2c5b71896965bcbb458e1d2a5bcf54981301156
 ssl/wildcard-tls.yaml:93487bb9d9c28bf84ae1928887b0dafef67b4117
-templates-checksum.txt:d695584ca098ab0ff653b1b5b3f3f3c98cbb3e0a
+templates-checksum.txt:96a233ed3e5106dc5fa0cd8254aaaede19e33922
 websocket/cves/2026/CVE-2026-102489.yaml:1bf9fd3a6f80c373fb8078146de3ddde9d7f629a
 workflows/74cms-workflow.yaml:bb010e767ad32b906153e36ea618be545b4e22d0
 workflows/acrolinx-workflow.yaml:8434089bb55dec3d7b2ebc6a6f340e73382dd0c4
