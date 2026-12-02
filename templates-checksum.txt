@@ -981,8 +981,8 @@ code/windows/enumeration/unquoted-service-paths.yaml:2663d300b15940f45ad54d0e731
 code/windows/enumeration/weak-service-binary-permissions.yaml:8780198c798f69ccf2a8ae801d53f558f1909e8c
 code/windows/get-stored-credentials-cmdkey.yaml:0355b4ae1b0a1fdac60cea737538510bdebe6382
 contributors.json:2f5b14e6c7656a7e0ba252b98f92df058186148b
-cves.json:ae3e5df79d4bd86093123aca55de187df006480a
-cves.json-checksum.txt:d8735e0a294d2023ebc0bc980888fcd4d42ea10a
+cves.json:4ed9fc053bb388b87df240f51a7c6cdf86932bee
+cves.json-checksum.txt:0a46e8fb5b5f4ed7085af55ae700a75a6add99eb
 dast/ai/ai-code-execution.yaml:22499b9349751bc0841e3c87a9ad36f17d98c565
 dast/ai/ai-data-exfiltration.yaml:7c3b8514ff64b5ba6737ee77bf3c71a074e9540c
 dast/ai/ai-prompt-injection.yaml:509eeec9e6458911087a2f93e2358a4b5e285429
@@ -1009,7 +1009,7 @@ dast/vulnerabilities/lfi/lfi-keyed.yaml:6fbf1850187608bcf41cc6317725f3c494230d46
 dast/vulnerabilities/lfi/linux-lfi-fuzz.yaml:3414be8221778983f6a128fca27c0121deb2e03f
 dast/vulnerabilities/lfi/windows-lfi-fuzz.yaml:644da9343952d0ae6ed654b4dd709f54eb8e95fd
 dast/vulnerabilities/redirect/open-redirect-bypass.yaml:278f9b11ead1a9c888701050ac45930ddd235b2a
-dast/vulnerabilities/redirect/open-redirect.yaml:bfa5aea0900d2e46eed0d6a6387407e62e2bf402
+dast/vulnerabilities/redirect/open-redirect.yaml:9198cd15ba2bb459da36de6e2cd7c25238d194da
 dast/vulnerabilities/rfi/generic-rfi.yaml:7aece4394a64215786bdd22fc3452c5802dbff0b
 dast/vulnerabilities/sqli/sqli-error-based.yaml:51c3722c096712fabd602db3ed831c2bc1a72fa7
 dast/vulnerabilities/sqli/time-based-sqli.yaml:c66b8d8fb6cc99ac7f1421372e06e04a4ea5f917
@@ -5428,6 +5428,7 @@ http/cves/2024/CVE-2024-41810.yaml:0eb5ebf00efc0ba7e99d791de9c3600a9e18057c
 http/cves/2024/CVE-2024-41955.yaml:e046cfdcdc628476cf6fae4b2cc19eb66d4892a4
 http/cves/2024/CVE-2024-42009.yaml:6933e500c4b7709f42899c044c09623ad7681220
 http/cves/2024/CVE-2024-42323.yaml:ca7778f42d98e68e95ab0dfcc5f923e3e8f21a68
+http/cves/2024/CVE-2024-42327.yaml:7e55a3d38ba882fda35d33b2a0ee5a3689aed8dc
 http/cves/2024/CVE-2024-4257.yaml:010921d95bfc5cac0ccaf7469b76ad75a4bacfd4
 http/cves/2024/CVE-2024-42640.yaml:a8f21a5b8477e803eb2027b869cdc43ef087428a
 http/cves/2024/CVE-2024-42852.yaml:51e238f0b3e8b91b63e65a06b10220746c9dee75
@@ -6136,6 +6137,7 @@ http/cves/2026/CVE-2026-0769.yaml:574079145ce432de64d6eab5ec03311638d62b82
 http/cves/2026/CVE-2026-0770.yaml:d65b6799fc26057dead506fe1f4068846e9d9944
 http/cves/2026/CVE-2026-0829.yaml:b4393f136a5e73ea222de9cac2670f3103ab14ec
 http/cves/2026/CVE-2026-0926.yaml:04fe115071902520ae829cf74e6039792f777b18
+http/cves/2026/CVE-2026-100397.yaml:9eb9b8a70c5e5c7b372145b56a252ae93a1695b1
 http/cves/2026/CVE-2026-100519.yaml:bf61810843488fdf276f15f5ef29ef9218b311e7
 http/cves/2026/CVE-2026-100885.yaml:34b02d3d3516b4c9a1c84702efae544438e652b1
 http/cves/2026/CVE-2026-102359.yaml:08f179895deb30b2e78b119b04f0185f49b12307
@@ -6210,6 +6212,7 @@ http/cves/2026/CVE-2026-118267.yaml:cc2df7518c204454b1875ee627743f983ce8944a
 http/cves/2026/CVE-2026-118423.yaml:9bb844cea80b71501b50e044024001bbfa31ac40
 http/cves/2026/CVE-2026-118523.yaml:7f91a1ad665b9b77ce898478e96aa7aca57cb10b
 http/cves/2026/CVE-2026-118539.yaml:55a61b07fbc70700a8aa53c15ed476bb8d281299
+http/cves/2026/CVE-2026-118754.yaml:2dd9b691b61f067a5563ad9880bbba850290b511
 http/cves/2026/CVE-2026-119199.yaml:624cc6d8a757d980916cc8a18b6f19507170bcad
 http/cves/2026/CVE-2026-119302.yaml:2c3ff253ad700e1d66e03523faeb5ef5312a2fd6
 http/cves/2026/CVE-2026-119485.yaml:6416ce6045ec7defd812836269fd5b1e13d34397
@@ -6228,6 +6231,7 @@ http/cves/2026/CVE-2026-120846.yaml:d96416c36f608298b68ed37a8cd948d50b9d1086
 http/cves/2026/CVE-2026-12122.yaml:5261bb18dc60cc78847275b1b7513b3bb2ace4fe
 http/cves/2026/CVE-2026-121853.yaml:9c18d9652e9f9c02c0ade5131a019b088396c159
 http/cves/2026/CVE-2026-122060.yaml:b9a473b47885bcce9d9faa461588f7b62f6c64c1
+http/cves/2026/CVE-2026-122062.yaml:a3612e05f8f135006ac7cbcc7519418fa89c206a
 http/cves/2026/CVE-2026-12227.yaml:fe98965a5499a31b01d8460ac360683c1696bce3
 http/cves/2026/CVE-2026-123270.yaml:815d8be419c99b512db34a665aa88f80b5b1b68b
 http/cves/2026/CVE-2026-123488.yaml:a362135c0ea0c5b5ad5be34126394680ba9fec32
@@ -6452,6 +6456,7 @@ http/cves/2026/CVE-2026-31807.yaml:598a3fc045388e35b7f4f0b3a84d0c7e0d705407
 http/cves/2026/CVE-2026-31809.yaml:69f69cd73f16a85e4c513bb9f7235848ae5dcd8f
 http/cves/2026/CVE-2026-31816.yaml:ae1b706b067f74299ddc20560f36ef66122f0c39
 http/cves/2026/CVE-2026-31831.yaml:0b337287dc062dd312e57749fd06571c6e88df17
+http/cves/2026/CVE-2026-31882.yaml:d6c1632c169c36293d930c5f103a2544bc518568
 http/cves/2026/CVE-2026-32201.yaml:da31cdfd912eafe0b557d380073bcc3972cc00f0
 http/cves/2026/CVE-2026-32230.yaml:118055dd6b5cde1422b2081b42697fd32fa11579
 http/cves/2026/CVE-2026-32248.yaml:873d95be3c9434f99fd8502bb2451efede50d8aa
@@ -6648,7 +6653,7 @@ http/cves/2026/CVE-2026-52824.yaml:281061070f5fcce46fc3b9eac7e3128d329b3172
 http/cves/2026/CVE-2026-52881.yaml:306611a0d58be2c7a8d143a538878f3cbedfd707
 http/cves/2026/CVE-2026-53468.yaml:24d43f26e0fbedefb20c74eb0026dbdd4bd9b0f7
 http/cves/2026/CVE-2026-53519.yaml:d62693014892394e37757238b642fbe42dc2caf5
-http/cves/2026/CVE-2026-53576.yaml:13bb2e83f7e014b20dc19e78518e6acbae7bf1ea
+http/cves/2026/CVE-2026-53576.yaml:f9a9e08c99a93cd5b69e7f74bfd61c406d593d31
 http/cves/2026/CVE-2026-53595.yaml:457e88cbb71e5fe591ccb9170a5e01898bc999cf
 http/cves/2026/CVE-2026-53629.yaml:a1194382308607a9f11a207e0728c44c60630501
 http/cves/2026/CVE-2026-53753.yaml:da9c87e14dcc6905fedfcd1e8d260a019871758b
@@ -6712,6 +6717,7 @@ http/cves/2026/CVE-2026-59707.yaml:d214da2aaae896a38fc4dd6fb6a5f6dd3172e694
 http/cves/2026/CVE-2026-59726.yaml:7d82befa2b7fb13823678f7a3782aa2c9f1e50f7
 http/cves/2026/CVE-2026-59774.yaml:d18a74b0498928e502a434698ef2d9ee23f66ba3
 http/cves/2026/CVE-2026-59801.yaml:666bcbbc0683ad835a71c8b43db8489ba7cd5008
+http/cves/2026/CVE-2026-59822.yaml:d54b68708d8a572ea47c6184004967628f5af7b3
 http/cves/2026/CVE-2026-60004.yaml:f24228bccf0dc6b59986dd2387b379cecff80c38
 http/cves/2026/CVE-2026-60105.yaml:9a75c2375b0778a4bd1b717b42f5f15e5c5f6178
 http/cves/2026/CVE-2026-6118.yaml:9112fab61add738af3efa4cb39c70542004b23e0
@@ -9091,7 +9097,7 @@ http/exposures/files/aws-buildspec-exposure.yaml:e3eff28580680dba7aed04920d4ce36
 http/exposures/files/axis-happyaxis.yaml:2e1030411e0562f18b2d456b778ee20575012771
 http/exposures/files/azure-pipelines-exposed.yaml:289d5d09a339082cf1883ec9ec05e4e93877357b
 http/exposures/files/azuredeploy-json.yaml:39ae7bdfbbcd1f09392a4259be133dded3db84c9
-http/exposures/files/bitbucket-oauth-exposure.yaml:9ee5a0ce82eef064eb8da5782e9cad945ad3a9e1
+http/exposures/files/bitbucket-oauth-exposure.yaml:c2d3e3310fbb2a027699057ecb1f775e4d396e3c
 http/exposures/files/bitbucket-pipelines.yaml:7b0156159e04084eb87ed99a0ca92c9b6db3ef10
 http/exposures/files/bower-json.yaml:e828219fb7f41e0abcbb75f8a318b121b19b9003
 http/exposures/files/build-properties.yaml:8c02328020017c271d884ad42584df8b0a56ec90
@@ -12548,6 +12554,7 @@ http/technologies/proxmox-backup-server-detect.yaml:7e7c3e59b5ae48f2d889df5ca5f0
 http/technologies/prtg-detect.yaml:39e3f049b6e0b7cf8f8d6cedb6dea7284f423dc8
 http/technologies/prusalink-detect.yaml:edf3c3d43f117bcafd1c869fd6cba9d82d80a3b6
 http/technologies/psitransfer-detect.yaml:6c04d910b5b4140bed0f6c5b9b23c6ec96146cb3
+http/technologies/pterodactyl-wings-detect.yaml:ca94a58246d0fc50cc2579b1e5672d27e8c4ebec
 http/technologies/publii-detect.yaml:73ebbf88ca54061d8bcae5a9d8366ca44db67393
 http/technologies/pufferpanel-detect.yaml:ca43ef6f6989a453941504afd252a7344df5d281
 http/technologies/puppet-node-manager-detect.yaml:22769110c15ddad01446242ef5ff1cdaffc022b5
@@ -13274,7 +13281,7 @@ http/vulnerabilities/apache/apache-solr-file-read.yaml:9c010ab0f0547f0b1cefb55bc
 http/vulnerabilities/apache/apache-solr-log4j-rce.yaml:df8379efa405380f84dc371a9242e22a6990cdb2
 http/vulnerabilities/apache/apache-solr-rce.yaml:81c28f9fa50a751ee51b9ec42a9ce5a49e165252
 http/vulnerabilities/apache/log4j/jamf-pro-log4j-rce.yaml:f7a041d397b420d0fe7c882ee508382a0e38c0cb
-http/vulnerabilities/apache/shiro/shiro-deserialization-detection.yaml:fbf21829878a66feb57a1d5d61bbcf16714b1d35
+http/vulnerabilities/apache/shiro/shiro-deserialization-detection.yaml:97d4cb92bb002093c03306b02cc943279892ef39
 http/vulnerabilities/appsmith/appsmith-info-disclosure.yaml:6fec523f99f785779d72bf0cf55bddfd78b78ccb
 http/vulnerabilities/arangodb/arangodb-auth-bypass.yaml:f87e217468ab5bcea857407a77d8a87aa9d45f83
 http/vulnerabilities/avaya/avaya-aura-xss.yaml:6f17ec12d811629c00382a43c529051bf7025844
@@ -14713,16 +14720,18 @@ ssl/fortinet/fortiswitch-certificate.yaml:264ae9285ff78190703eab42e6672fe3a4779a
 ssl/fortinet/fortiweb-certificate.yaml:41ea1796eef9aa140434790501e9fb7c72481289
 ssl/fortinet/fortiwifi-certificate.yaml:0132d7222b63269f026380c2e484f0293f507d33
 ssl/insecure-cipher-suite-detect.yaml:c02c540f86a6856fc4d562065a9254d433aebeb9
+ssl/k3s-certificate-detect.yaml:6793ed4bc97a7018f5a258fc41c7590e2bb929f3
 ssl/kubernetes-fake-certificate.yaml:953bba9759d22af2e47ce7fdf1d89e0023ec0bd0
 ssl/mismatched-ssl-certificate.yaml:0320bea19517f3791fa2d71d204878f5c4e37279
 ssl/revoked-ssl-certificate.yaml:1f56937a41720201283a16e98857dba0c168cb8d
 ssl/self-signed-ssl.yaml:374b35888502c97fbb4c8c54f48a4b45508860df
 ssl/ssl-dns-names.yaml:9d0f9ea3d91af8c4ccc3c60d3ead5dfd52d2862a
 ssl/tls-version.yaml:396e167fe4dc47cc31a3823287f767ac4ba3ed6d
+ssl/traefik-default-certificate.yaml:7e21943df734ff20caf72aa5ae0a0ea7d45080fd
 ssl/untrusted-root-certificate.yaml:bc78917f6ed97df44ec66fd168e6d3d51f2050a9
 ssl/weak-cipher-suites.yaml:a2c5b71896965bcbb458e1d2a5bcf54981301156
 ssl/wildcard-tls.yaml:93487bb9d9c28bf84ae1928887b0dafef67b4117
-templates-checksum.txt:bf8e62088ba51ae770a81f499a18dfc5e810d616
+templates-checksum.txt:37a34a570f87769a80f597c703aa9aa045fca517
 websocket/cves/2026/CVE-2026-102489.yaml:2c0f2326f0423b2c31c7beadc40bff26e172754c
 workflows/74cms-workflow.yaml:bb010e767ad32b906153e36ea618be545b4e22d0
 workflows/acrolinx-workflow.yaml:8434089bb55dec3d7b2ebc6a6f340e73382dd0c4
