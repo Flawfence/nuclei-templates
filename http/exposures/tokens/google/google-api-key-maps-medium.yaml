@@ -1,0 +1,238 @@
+id: google-api-key-maps-medium
+
+info:
+  name: Google API Key - Exploitable on server data APIs (quota abuse + location data)
+  author: Flawfence
+  severity: medium
+  description: |
+    Extracts a Google API key (AIza...) from the target, then confirms it is accepted,
+    server-side, by Google Maps Platform DATA APIs: Geocoding, Directions, Distance Matrix,
+    Elevation, Time Zone, the Places family (Nearby Search, Text Search, Place Details,
+    Autocomplete, Find Place) and the Roads family (Nearest Roads, Snap to Roads, Speed
+    Limits), plus Geolocation. These are billed per call and are meant to be called from a
+    restricted server key. A key that answers here lets a third party replay it at scale:
+    quota/billing abuse AND access to location/geocoding data on the victim's account.
+
+    Each matcher is named after its API, so the finding lists exactly which data APIs the
+    key reaches. A request is treated as accepted when it returns HTTP 200 without the
+    API's deny marker (`error_message` / `errorMessage` / `"error"`), which also covers
+    valid-but-empty results (ZERO_RESULTS). A restricted or invalid key returns the deny
+    marker and does NOT match.
+
+    Severity is MEDIUM: real financial abuse and data exposure, but scoped to Maps
+    Platform. If the key also reaches non-Maps Google services, the companion high template
+    fires.
+  remediation: |
+    Rotate the key and restrict it: scope to the exact APIs used and add an IP allowlist
+    for server keys (referrer restrictions do not protect a key used server-side). Set
+    billing budgets and alerts on the Maps Platform project.
+  reference:
+    - https://developers.google.com/maps/api-security-best-practices
+    - https://cloud.google.com/docs/authentication/api-keys#securing
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 15
+  tags: exposure,token,google,gmaps,maps,vuln
+
+http:
+  # Step 1 - locate the key; feed it to the verification requests via an internal extractor.
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/hopfully404"
+    stop-at-first-match: true
+    # internal only: feeds the verification requests, never emits a result on its own
+    extractors:
+      - type: regex
+        name: gmapskey
+        internal: true
+        part: body
+        regex:
+          - "AIza[0-9A-Za-z\\-_]{35}"
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/geocode/json?latlng=40,30&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: geocoding
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/directions/json?origin=Toronto&destination=Montreal&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: directions
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/distancematrix/json?units=imperial&origins=40.6655101,-73.8918897&destinations=40.6905615,-73.9976592&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: distance-matrix
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/elevation/json?locations=39.7391536,-104.9847034&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: elevation
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/timezone/json?location=39.6034810,-119.6822510&timestamp=1331161200&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: timezone
+        status: [200]
+      - type: word
+        part: body
+        words: ["errorMessage"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=-33.8670522,151.1957362&radius=100&types=food&name=harbour&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: places-nearby-search
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/place/textsearch/json?query=restaurants+in+Sydney&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: places-text-search
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/place/details/json?place_id=ChIJN1t_tDeuEmsRUsoyG83frY4&fields=name,rating,formatted_phone_number&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: place-details
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/place/autocomplete/json?input=Bingh&types=(cities)&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: place-autocomplete
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/place/findplacefromtext/json?input=Museum%20of%20Contemporary%20Art%20Australia&inputtype=textquery&fields=formatted_address,name,geometry&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: find-place-from-text
+        status: [200]
+      - type: word
+        part: body
+        words: ["error_message"]
+        negative: true
+
+  - method: GET
+    path:
+      - "https://roads.googleapis.com/v1/nearestRoads?points=60.170880,24.942795|60.170879,24.942796&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: roads-nearest
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true
+
+  - method: GET
+    path:
+      - "https://roads.googleapis.com/v1/snapToRoads?path=-35.27801,149.12958|-35.28032,149.12907&interpolate=true&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: roads-snap
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true
+
+  - method: GET
+    path:
+      - "https://roads.googleapis.com/v1/speedLimits?path=38.75807927603043,-9.03741754643809&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: roads-speed-limits
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true
+
+  # Geolocation uses POST with a JSON body; a valid key returns a location estimate.
+  - method: POST
+    path:
+      - "https://www.googleapis.com/geolocation/v1/geolocate?key={{gmapskey}}"
+    headers:
+      Content-Type: application/json
+    body: "{\"considerIp\":\"true\"}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: geolocation
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true

@@ -1,0 +1,92 @@
+id: google-api-key-maps-low
+
+info:
+  name: Google API Key - Exploitable on client render APIs (billing abuse)
+  author: Flawfence
+  severity: low
+  description: |
+    Extracts a Google API key (AIza...) from the target, then confirms it is accepted,
+    server-side, by Google Maps Platform CLIENT RENDER APIs: Static Maps, Street View and
+    Maps Embed. These endpoints return imagery or an embeddable map. A key that answers
+    here is not properly restricted, so a third party can replay it to consume the victim's
+    Maps Platform quota and run up their bill. Impact is limited to billing/quota abuse: no
+    data is returned. A restricted or invalid key answers HTTP 403 and does NOT match.
+
+    Severity is LOW because the exposed surface is the client render tier only. If the same
+    key also reaches the server data APIs or non-Maps services, the companion medium/high
+    templates fire with their higher severity.
+  remediation: |
+    Rotate and restrict the key (HTTP referrer or IP restriction, API scoping). Set Maps
+    Platform billing budgets and alerts.
+  reference:
+    - https://developers.google.com/maps/api-security-best-practices
+    - https://developers.google.com/maps/documentation/maps-static/overview
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 5
+  tags: exposure,token,google,gmaps,maps,vuln
+
+http:
+  # Step 1 - locate the key; feed it to the verification requests via an internal extractor.
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/hopfully404"
+    stop-at-first-match: true
+    # internal only: feeds the verification requests, never emits a result on its own
+    extractors:
+      - type: regex
+        name: gmapskey
+        internal: true
+        part: body
+        regex:
+          - "AIza[0-9A-Za-z\\-_]{35}"
+
+  # Static Maps - success returns a PNG (HTTP 200, image/*); denied returns HTTP 403.
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/staticmap?center=45,10&zoom=7&size=400x400&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: static-maps
+        status:
+          - 200
+      - type: word
+        part: header
+        words:
+          - "image/"
+
+  # Street View - same signal (image on success, 403 on denial).
+  - method: GET
+    path:
+      - "https://maps.googleapis.com/maps/api/streetview?size=400x400&location=40.720032,-73.988354&fov=90&heading=235&pitch=10&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: street-view
+        status:
+          - 200
+      - type: word
+        part: header
+        words:
+          - "image/"
+
+  # Maps Embed - success returns the embeddable map HTML; a rejected key returns an error page.
+  - method: GET
+    path:
+      - "https://www.google.com/maps/embed/v1/place?q=Seattle&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: maps-embed
+        status:
+          - 200
+      - type: word
+        part: body
+        words:
+          - "rejected your request"
+          - "not authorized"
+          - "provided API key is invalid"
+        negative: true

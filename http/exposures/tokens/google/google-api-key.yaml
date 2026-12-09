@@ -1,15 +1,47 @@
 id: google-api-key
 
 info:
-  name: Google API Key
-  author: Swissky
-  severity: low
+  name: Google API Key Exposure (exploitability unknown)
+  author: Flawfence
+  severity: unknown
+  description: |
+    A Google API key (AIza...) is exposed in a page or JavaScript bundle. On its own this
+    is only a disclosure: Google keys are designed to ship in client-side code and are
+    harmless when correctly restricted (by HTTP referrer, by IP, or scoped to the APIs the
+    app actually uses).
+
+    The real severity depends on what the key can still DO when replayed from a third
+    party. That is verified by the companion templates, each of which raises its own
+    severity based on the rights the key grants:
+      - google-api-key-maps-low    (low)    - client render APIs: Static Maps, Street View, Embed.
+      - google-api-key-maps-medium (medium) - server data APIs: Geocoding, Directions, Places, Roads, etc.
+      - google-api-key-broad-high  (high)   - non-Maps Google services: Custom Search, Safe Browsing, YouTube.
+
+    This template is the UNKNOWN default: it fires on the mere presence of a key, and its
+    severity is deliberately `unknown`, NOT info. The companion probes cover only a subset
+    of the services an AIza key can authenticate. Many key-usable Google APIs are NOT
+    tested here, including Firebase / Identity Toolkit (account signup, Firestore, Realtime
+    Database), the Gemini / Generative Language API, Cloud Translation, Vision, Natural
+    Language, the newer Maps APIs (Tile, Air Quality, Pollen, Solar, Address Validation),
+    Books, Playable Locations, FCM, and any service released after this template.
+
+    Therefore, when none of the low/medium/high companions fire, it does NOT mean the key
+    is restricted or inert: it means the tested surfaces did not confirm exploitability and
+    the true scope is undetermined. Classify as unknown and verify the key's API
+    restrictions manually in the Google Cloud console.
+  remediation: |
+    Restrict every Google API key in the Google Cloud console: scope it to the exact APIs
+    the application uses, and add application restrictions (HTTP referrers for browser keys,
+    IP allowlist for server keys). For server-to-server calls, keep the key out of
+    client-side bundles and proxy through your backend.
   reference:
     - https://cloud.google.com/docs/authentication/api-keys#securing
-    - https://support.google.com/googleapi/answer/6310037
+    - https://developers.google.com/maps/api-security-best-practices
+  classification:
+    cwe-id: CWE-200
   metadata:
     max-request: 2
-  tags: exposure,token,google,vuln
+  tags: exposure,token,google,gmaps,vuln
 
 http:
   - method: GET
@@ -17,9 +49,17 @@ http:
       - "{{BaseURL}}"
       - "{{BaseURL}}/hopfully404"
 
-    extractors:
+    stop-at-first-match: true
+
+    matchers:
       - type: regex
         part: body
         regex:
           - "AIza[0-9A-Za-z\\-_]{35}"
-# digest: 4a0a0047304502200964013ba1aabd988fb02bc8be6867545ad4eafb321b3a1e1c19a6d78f42df02022100ff3f6daf6842ed15d341c22a519af5dca27ddb2d7d994f68f8e69676f118a77d:922c64590222798bb761d5b6d8e72950
+
+    extractors:
+      - type: regex
+        name: exposed-key
+        part: body
+        regex:
+          - "AIza[0-9A-Za-z\\-_]{35}"

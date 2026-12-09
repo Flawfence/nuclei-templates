@@ -1,0 +1,91 @@
+id: google-api-key-broad-high
+
+info:
+  name: Google API Key - Over-broad, reaches non-Maps Google services
+  author: Flawfence
+  severity: high
+  description: |
+    Extracts a Google API key (AIza...) from the target, then confirms it is accepted,
+    server-side, by Google services OUTSIDE Maps Platform: Custom Search, Safe Browsing and
+    the YouTube Data API. A single key that answers on these is not scoped to the Maps APIs
+    the front end needs: it is an over-broad, unrestricted key. Beyond quota/billing abuse,
+    this is a privilege and data concern, so the blast radius of the exposure is much wider
+    than a map key.
+
+    Each matcher is named after its API, so the finding lists which services the key opens.
+    A request is treated as accepted when it returns HTTP 200 without the service deny
+    marker (`"error"`), or, for Safe Browsing, when the threat-list catalogue is returned.
+    A restricted or invalid key returns the deny marker and does NOT match.
+
+    Severity is HIGH: the key is clearly misscoped and reaches services well beyond its
+    intended use.
+  remediation: |
+    Rotate the key immediately and scope it to only the APIs the application legitimately
+    uses, with IP or referrer restrictions. A single key should never span Maps and
+    unrelated services such as Custom Search, Safe Browsing or YouTube Data; issue separate,
+    restricted keys per use.
+  reference:
+    - https://cloud.google.com/docs/authentication/api-keys#securing
+    - https://developers.google.com/maps/api-security-best-practices
+  classification:
+    cwe-id: CWE-200
+  metadata:
+    max-request: 5
+  tags: exposure,token,google,gmaps,vuln
+
+http:
+  # Step 1 - locate the key; feed it to the verification requests via an internal extractor.
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/hopfully404"
+    stop-at-first-match: true
+    # internal only: feeds the verification requests, never emits a result on its own
+    extractors:
+      - type: regex
+        name: gmapskey
+        internal: true
+        part: body
+        regex:
+          - "AIza[0-9A-Za-z\\-_]{35}"
+
+  # Custom Search JSON API - a scoped Maps key must NOT reach this.
+  - method: GET
+    path:
+      - "https://www.googleapis.com/customsearch/v1?cx=017576662512468239146:omuauf_lfve&q=lectures&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: custom-search
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true
+
+  # Safe Browsing - the threat-list catalogue is returned only when the key is accepted.
+  - method: GET
+    path:
+      - "https://safebrowsing.googleapis.com/v4/threatLists?key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: safe-browsing
+        status: [200]
+      - type: word
+        part: body
+        words: ["threatLists"]
+
+  # YouTube Data API - returns video data for a valid key; 403 keyInvalid otherwise.
+  - method: GET
+    path:
+      - "https://www.googleapis.com/youtube/v3/videos?part=snippet&id=Ks-_Mh1QhMc&key={{gmapskey}}"
+    matchers-condition: and
+    matchers:
+      - type: status
+        name: youtube-data
+        status: [200]
+      - type: word
+        part: body
+        words: ['"error"']
+        negative: true
