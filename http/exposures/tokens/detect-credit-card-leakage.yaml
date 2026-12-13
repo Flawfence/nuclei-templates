@@ -7,7 +7,9 @@ info:
   description: |
     Detects if the application leaks sensitive financial information such as credit card numbers,
     expiration dates, CVV/CVC codes, IBAN numbers, bank account details, or payment-related
-    tokens in HTTP responses. Covers Visa, MasterCard, Amex, Discover, Diners Club, JCB,
+    secrets in HTTP responses. Public identifiers (Stripe publishable keys, PayPal client ids,
+    merchant ids) are meant to be served to the browser and are not reported.
+    Covers Visa, MasterCard, Amex, Discover, Diners Club, JCB,
     and UnionPay card formats across JSON, XML, and plain-text formats.
     This is a PCI-DSS violation and critical data exposure.
   reference:
@@ -61,14 +63,17 @@ http:
           - '"(?:sort_code)":\s*"?\d{2}[\-\s]?\d{2}[\-\s]?\d{2}"?'
 
           # ===========================
-          # PAYMENT TOKENS / STRIPE / PAYPAL
+          # PAYMENT SECRETS / STRIPE / PAYPAL
           # ===========================
-          - '"(?:stripe_key|stripe_secret|sk_live|sk_test|pk_live|pk_test)":\s*"[^"]{10,}"'
+          # Secret material only. A Stripe publishable key (pk_live_ / pk_test_), a PayPal
+          # client id and a merchant id are identifiers the payment provider expects in
+          # the page that loads its SDK: finding one in a response is not a leak.
+          - '"(?:stripe_secret|sk_live|sk_test)":\s*"[^"]{10,}"'
+          - '"stripe_key":\s*"(?:sk|rk)_(?:live|test)_[^"]{10,}"'
           - 'sk_live_[a-zA-Z0-9]{24,}'
           - 'sk_test_[a-zA-Z0-9]{24,}'
-          - 'pk_live_[a-zA-Z0-9]{24,}'
-          - 'pk_test_[a-zA-Z0-9]{24,}'
-          - '"(?:paypal_client_id|paypal_secret|paypal_token|braintree_token|merchant_id)":\s*"[^"]{10,}"'
+          - 'rk_live_[a-zA-Z0-9]{24,}'
+          - '"(?:paypal_secret|paypal_token|braintree_token)":\s*"[^"]{10,}"'
 
           # ===========================
           # XML FORMATS
@@ -85,7 +90,6 @@ http:
           - 'credit_card=\d{13,19}'
           - 'card_number=\d{13,19}'
           - 'STRIPE_SECRET_KEY=[^\s\n]+'
-          - 'STRIPE_PUBLISHABLE_KEY=[^\s\n]+'
 
         part: body
         condition: or
@@ -133,5 +137,4 @@ http:
         regex:
           - '(sk_live_[a-zA-Z0-9]{24,})'
           - '(sk_test_[a-zA-Z0-9]{24,})'
-          - '(pk_live_[a-zA-Z0-9]{24,})'
-          - '(pk_test_[a-zA-Z0-9]{24,})'
+          - '(rk_live_[a-zA-Z0-9]{24,})'
