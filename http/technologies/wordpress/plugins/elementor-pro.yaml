@@ -1,33 +1,48 @@
-id: wordpress-elementor-pro
+id: wordpress-elementor-pro-cve-2026-32475
 
 info:
-  name: Elementor Pro Detection (passive version)
+  name: Elementor Pro <= 4.2.1 - Vulnerable Version (CVE-2026-32475, passive)
   author: flawfence
-  severity: info
+  severity: critical
   description: |
-    Detects the Elementor Pro premium plugin and reads its version passively, without
-    submitting any form or triggering any plugin action. Elementor Pro is a paid plugin
-    absent from wordpress.org, so its version cannot be read from a readme "Stable tag"
-    the way the free Elementor plugin exposes it. The reliable passive source is the
-    cache-busting "?ver=" query appended to the Elementor Pro assets enqueued in the page
-    (for example webpack-pro.runtime.min.js?ver=X.Y.Z). The plugin readme is used as a
-    presence fallback when assets are not enqueued on the requested page.
+    Passively flags an Elementor Pro install whose version is vulnerable to
+    CVE-2026-32475 (unauthenticated arbitrary file upload to RCE in the Forms
+    module File Upload field, fixed in 4.2.2), without submitting any form or
+    triggering any plugin action. Elementor Pro is a paid plugin absent from
+    wordpress.org, so its version cannot be read from a readme "Stable tag" the
+    way the free Elementor plugin exposes it; the reliable passive source is the
+    cache-busting "?ver=" query appended to the Elementor Pro assets enqueued in
+    the page (for example webpack-pro.runtime.min.js?ver=X.Y.Z). The template
+    reports only when an Elementor Pro asset version is found and is <= 4.2.1.
+  impact: |
+    Versions <= 4.2.1 expose an unauthenticated file upload leading to remote
+    code execution when a published page carries a Forms widget with a File
+    Upload field. This template confirms the vulnerable build is installed; it
+    does not verify the form precondition and performs no exploitation.
+  remediation: |
+    Update Elementor Pro to 4.2.2 or later.
   reference:
-    - https://elementor.com/pro/
+    - https://patchstack.com/articles/critical-unauthenticated-file-upload-to-rce-in-elementor-pro-plugin/
     - https://nvd.nist.gov/vuln/detail/CVE-2026-32475
+    - https://elementor.com/pro/
   classification:
+    cvss-metrics: CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+    cvss-score: 9.0
     cve-id: CVE-2026-32475
+    cwe-id: CWE-434
   metadata:
-    plugin_namespace: elementor-pro
     verified: true
-  tags: tech,wordpress,wp-plugin,elementor,elementor-pro,discovery
+    max-request: 1
+    vendor: elementor
+    product: elementor-pro
+    framework: wordpress
+    plugin_namespace: elementor-pro
+  tags: cve,cve2026,elementor,elementor-pro,wordpress,wp-plugin,file-upload,unauth,rce
 
 http:
   - method: GET
-    stop-at-first-match: false
     path:
       - "{{BaseURL}}"
-      - "{{BaseURL}}/wp-content/plugins/elementor-pro/readme.txt"
 
     extractors:
       - type: regex
@@ -45,21 +60,8 @@ http:
         regex:
           - 'plugins/elementor-pro/\S*?\?ver=([0-9]+(?:\.[0-9]+)+)'
 
-    matchers-condition: or
     matchers:
       - type: dsl
-        name: "outdated_version_cve_2026_32475"
+        name: "outdated_version"
         dsl:
           - compare_versions(internal_detected_version, "<= 4.2.1")
-
-      - type: regex
-        part: body
-        name: "elementor_pro_asset"
-        regex:
-          - 'plugins/elementor-pro/\S*?\?ver=([0-9]+(?:\.[0-9]+)+)'
-
-      - type: word
-        part: body
-        name: "elementor_pro_readme"
-        words:
-          - "=== Elementor Pro ==="
