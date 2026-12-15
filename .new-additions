@@ -53,6 +53,7 @@ http/cves/2026/CVE-2026-14491.yaml
 http/cves/2026/CVE-2026-146603.yaml
 http/cves/2026/CVE-2026-146604.yaml
 http/cves/2026/CVE-2026-147683.yaml
+http/cves/2026/CVE-2026-147791.yaml
 http/cves/2026/CVE-2026-16262.yaml
 http/cves/2026/CVE-2026-19264.yaml
 http/cves/2026/CVE-2026-25887.yaml
@@ -72,11 +73,14 @@ http/cves/2026/CVE-2026-8505.yaml
 http/cves/2026/CVE-2026-88771.yaml
 http/cves/2026/CVE-2026-89324.yaml
 http/cves/2026/CVE-2026-93399.yaml
+http/cves/2026/CVE-2026-93680.yaml
 http/default-logins/bookstack/bookstack-default-login.yaml
 http/default-logins/domoticz/domoticz-default-login.yaml
 http/default-logins/gerapy/gerapy-default-login.yaml
 http/default-logins/gravitee/gravitee-apim-default-login.yaml
 http/default-logins/nzbget/nzbget-default-login.yaml
+http/default-logins/ocs-inventory/ocs-inventory-default-login.yaml
+http/default-logins/openkm/openkm-default-login.yaml
 http/default-logins/statping/statping-ng-default-login.yaml
 http/default-logins/teedy/teedy-default-login.yaml
 http/default-logins/terminusdb/terminusdb-default-login.yaml
@@ -95,6 +99,7 @@ http/misconfiguration/csp-report-only-only.yaml
 http/misconfiguration/dask-dashboard-exposure.yaml
 http/misconfiguration/django-silk-unauth.yaml
 http/misconfiguration/installer/readeck-installer.yaml
+http/misconfiguration/maildev-unauth.yaml
 http/misconfiguration/milvus-unauth.yaml
 http/misconfiguration/optuna-dashboard-unauth.yaml
 http/misconfiguration/rq-dashboard-unauth.yaml
