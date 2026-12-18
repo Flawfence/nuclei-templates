@@ -21,6 +21,7 @@ http/cves/2023/CVE-2023-25914.yaml
 http/cves/2023/CVE-2023-28434.yaml
 http/cves/2023/CVE-2023-29492.yaml
 http/cves/2023/CVE-2023-3533.yaml
+http/cves/2023/CVE-2023-54357.yaml
 http/cves/2023/CVE-2023-54419.yaml
 http/cves/2024/CVE-2024-22415.yaml
 http/cves/2024/CVE-2024-32005.yaml
@@ -43,6 +44,7 @@ http/cves/2026/CVE-2026-109586.yaml
 http/cves/2026/CVE-2026-110796.yaml
 http/cves/2026/CVE-2026-111925.yaml
 http/cves/2026/CVE-2026-111975.yaml
+http/cves/2026/CVE-2026-112363.yaml
 http/cves/2026/CVE-2026-114434.yaml
 http/cves/2026/CVE-2026-116512.yaml
 http/cves/2026/CVE-2026-116625.yaml
@@ -67,6 +69,7 @@ http/cves/2026/CVE-2026-142383.yaml
 http/cves/2026/CVE-2026-142640.yaml
 http/cves/2026/CVE-2026-142748.yaml
 http/cves/2026/CVE-2026-14491.yaml
+http/cves/2026/CVE-2026-145179.yaml
 http/cves/2026/CVE-2026-146603.yaml
 http/cves/2026/CVE-2026-146604.yaml
 http/cves/2026/CVE-2026-147683.yaml
@@ -79,6 +82,7 @@ http/cves/2026/CVE-2026-3872.yaml
 http/cves/2026/CVE-2026-41901.yaml
 http/cves/2026/CVE-2026-54237.yaml
 http/cves/2026/CVE-2026-58115.yaml
+http/cves/2026/CVE-2026-61689.yaml
 http/cves/2026/CVE-2026-65014.yaml
 http/cves/2026/CVE-2026-68524.yaml
 http/cves/2026/CVE-2026-72529.yaml
@@ -100,6 +104,7 @@ http/cves/2026/CVE-2026-94503.yaml
 http/default-logins/bookstack/bookstack-default-login.yaml
 http/default-logins/domoticz/domoticz-default-login.yaml
 http/default-logins/eventstoredb-default-login.yaml
+http/default-logins/flask-monitoringdashboard-default-login.yaml
 http/default-logins/gerapy/gerapy-default-login.yaml
 http/default-logins/gravitee/gravitee-apim-default-login.yaml
 http/default-logins/nanomq/nanomq-default-login.yaml
@@ -154,12 +159,29 @@ http/misconfiguration/scrapyd-unauth.yaml
 http/misconfiguration/sqlite-web-unauth.yaml
 http/misconfiguration/ttyd-unauth.yaml
 http/misconfiguration/updog-unauth.yaml
+http/technologies/axonhub-detect.yaml
+http/technologies/cliproxyapi-detect.yaml
+http/technologies/cloudcli-ui-detect.yaml
 http/technologies/f5-ai-guardrails-detect.yaml
+http/technologies/gemini-balance-detect.yaml
 http/technologies/hanko-detect.yaml
+http/technologies/nebula-gate-detect.yaml
+http/technologies/new-api-detect.yaml
+http/technologies/omniroute-detect.yaml
+http/technologies/one-api-detect.yaml
+http/technologies/one-hub-detect.yaml
+http/technologies/pentestagent-detect.yaml
+http/technologies/pojun-detect.yaml
+http/technologies/redcell-detect.yaml
+http/technologies/sapper-v2-detect.yaml
+http/technologies/sub2api-detect.yaml
 http/technologies/verdaccio-detect.yaml
+http/technologies/ycode-detect.yaml
 http/vulnerabilities/apache/apache-roller-xmlrpc-extensions.yaml
 http/vulnerabilities/immich/immich-partner-archive-metadata-disclosure.yaml
 http/vulnerabilities/opencloud/opencloud-caldav-auth-bypass.yaml
+http/vulnerabilities/other/vates-sa-2026-062.yaml
+javascript/cves/2026/CVE-2026-127507.yaml
 javascript/enumeration/ssh/ssh-pqc-key-exchange.yaml
 network/cves/2018/CVE-2018-10933.yaml
 network/default-login/telnet-root-default-login.yaml
@@ -199,3 +221,4 @@ network/detection/ssh/ws-ftp-ssh-detect.yaml
 network/detection/ssh/xlight-ftp-ssh-detect.yaml
 network/detection/ssh/zyxel-zywall-ssh-detect.yaml
 network/misconfig/dns-open-resolver.yaml
+network/misconfiguration/generic-tcp-bind-c2.yaml
