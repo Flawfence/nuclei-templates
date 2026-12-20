@@ -14,6 +14,22 @@ info:
   tags: fuzz,rce,fuzzing,vuln
 
 http:
+  # Baseline: the same page without any payload. A page that already carries
+  # the markers (documentation, minified bundle, cached static page) is noise.
+  - raw:
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+
+    host-redirects: true
+
+    extractors:
+      - type: dsl
+        name: baseline_noise
+        internal: true
+        dsl:
+          - 'regex("root:[x*]?:0:0:[^:\\n]*:/", body) || regex("uid=[0-9]+\\([^)\\s]+\\) gid=[0-9]+\\([^)\\s]+\\)", body)'
+
   - raw:
       - |
         GET /?{{header}} HTTP/1.1
@@ -27,16 +43,16 @@ http:
     host-redirects: true
     stop-at-first-match: true
 
-    matchers-condition: or
+    matchers-condition: and
     matchers:
-      - type: word
-        words:
-          - "uid="
-          - "gid="
-          - "groups="
-        condition: and
+      - type: dsl
+        dsl:
+          - 'baseline_noise == "false"'
 
+      # Actual command output, not loose words: an /etc/passwd root line or
+      # the output of id.
       - type: regex
         regex:
-          - "root:.*:0:0:"
-# digest: 4a0a00473045022100eafec99827893ac236d9ecc25126b35fc2b206e65bbbb162a03539955f9e0f4602200e5fd3d7144526be4c439c6f3bb825fc47b2813210ad6c250f1defab93580c13:922c64590222798bb761d5b6d8e72950
+          - "root:[x*]?:0:0:[^:\\n]*:/"
+          - "uid=[0-9]+\\([^)\\s]+\\) gid=[0-9]+\\([^)\\s]+\\)"
+        condition: or
