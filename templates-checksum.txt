@@ -8,9 +8,9 @@ README_JA.md:74f56a40b27311749ea2fefe7300efa189d849e6
 README_KR.md:5a9a87e7013df30571ca0e9eff2b15f3e7fb5ebe
 TEMPLATE-CREATION-GUIDE.md:ce8255a0dd52c3eae1c3adcf3660a49d2dde6f5d
 TEMPLATE-REVIEW-GUIDE.md:c9801d97f4c93d23e8482666753a20d40d0f9fa8
-TEMPLATES-STATS.json:ab92756a68a07969afd6d21d71e29485934ca7c2
-TEMPLATES-STATS.md:0547df9bf95b906484b9c982470bb62b71e2e591
-TOP-10.md:9b7846454daa57a9fe546417e6ded2ea138692ed
+TEMPLATES-STATS.json:72d10c0b067c0dee2b79a12ff5b29c5934b81835
+TEMPLATES-STATS.md:c7689434eb37c5bacb95ccfe8cf5ed2b8b3464cb
+TOP-10.md:460e8c4c474613ec05c0c278e557b2d5bd69826f
 cloud/alibaba/ack/ack-cluster-api-public.yaml:80cef6b9efe2b82a1820802fb804865266a6125f
 cloud/alibaba/ack/ack-cluster-auditing-disable.yaml:429049185cc17881cb0066b906e347710c591eec
 cloud/alibaba/ack/ack-cluster-cloud-monitor-disable.yaml:4e6db2ffe2238afcb2c8e3cadc4574ff99e9f23f
@@ -4698,7 +4698,7 @@ http/cves/2023/CVE-2023-27640.yaml:8809faa88ee1f3de27ef2d40afbb5eb05406ece7
 http/cves/2023/CVE-2023-27641.yaml:51ff7c3ab3b1f47031e3a0063bb4d389194e8c8a
 http/cves/2023/CVE-2023-2766.yaml:768a65568b13c02cd36464b34f177ee7bd21d83d
 http/cves/2023/CVE-2023-2779.yaml:f568c7ec7c948dfe43c4fd7eadb8bc9e14860793
-http/cves/2023/CVE-2023-2780.yaml:57c97f1c713af44b5ec13083d24ef725c6d39d15
+http/cves/2023/CVE-2023-2780.yaml:870f76edea0604594eb9bda26e5d438113a6817a
 http/cves/2023/CVE-2023-27847.yaml:d20fe3e76d8ccfa61b197d1d8c7e372ce5bd3c70
 http/cves/2023/CVE-2023-27922.yaml:9831b8e5637319d1978a103e632cc852c485f0c1
 http/cves/2023/CVE-2023-2796.yaml:901b78676a996012e93463438f565f9b79a27f04
@@ -6327,7 +6327,7 @@ http/cves/2026/CVE-2026-119495.yaml:ce171c3ff845fdba648bcc94d6454cc1d83f8eef
 http/cves/2026/CVE-2026-11964.yaml:ff3a8833843a12101d48629f2162f01c30855b6a
 http/cves/2026/CVE-2026-119757.yaml:62026926356973ef239df092ebe167b1a6354a17
 http/cves/2026/CVE-2026-119977.yaml:015b3935fa1423cb8f84ab265e9d54710bbfae0e
-http/cves/2026/CVE-2026-120201.yaml:3fb22b3f1eed53535794305b5faa3a4b9ff2431a
+http/cves/2026/CVE-2026-120201.yaml:4feecf44a0767c2f2cf9686baa963db89f49e2e2
 http/cves/2026/CVE-2026-120409.yaml:708bfc4d7f56a6aef7af063fa22aec49dad53a6b
 http/cves/2026/CVE-2026-120413.yaml:f1d308f5a44466adbaca6a367b215f1b9bf3b0bd
 http/cves/2026/CVE-2026-120442.yaml:d153cc7d3c9cb81168d417e3529b5ce6d1793454
@@ -6372,7 +6372,7 @@ http/cves/2026/CVE-2026-126380.yaml:1f7352012cec1c8c65dfb8c7d6d3527cfed81250
 http/cves/2026/CVE-2026-126752.yaml:e2568a86be3c76b6679832d0a7dd757128305ab8
 http/cves/2026/CVE-2026-126997.yaml:0a9e7c1b467086ab23e9d72d93a88815ef1aae35
 http/cves/2026/CVE-2026-127006.yaml:92bfecbc262dcbe4a74343bcf8b8f038dc5e4552
-http/cves/2026/CVE-2026-12741.yaml:895fdcbb11dce691b422c3c1f4e490a9d6818817
+http/cves/2026/CVE-2026-12741.yaml:3689a421521ae4431079d5b1efbe2640e2e9af64
 http/cves/2026/CVE-2026-1277.yaml:e5326f7c6d0d7b9b05ec14ab54e5fd7df9c689d5
 http/cves/2026/CVE-2026-12800.yaml:4cb0707b6a96f875552589566ff17ba2b24f3ea7
 http/cves/2026/CVE-2026-128050.yaml:bf90882ef190f55ea5dae7b7adea6c4b9b27d7c3
@@ -6439,7 +6439,7 @@ http/cves/2026/CVE-2026-14894.yaml:7e9f513383fd3aa5071d0cf86cd89e6cb929a08b
 http/cves/2026/CVE-2026-1492.yaml:2411070dde1bd1dfd5763553b2343facb7c60af4
 http/cves/2026/CVE-2026-15015.yaml:930e2324853a7c594798a9f58262ed107ab4daf9
 http/cves/2026/CVE-2026-150156.yaml:cd53bea9926b5cfc69ad30add952366b1b688a74
-http/cves/2026/CVE-2026-15090.yaml:63c2c6f101f74dec16b68cea63ee3a3275d60101
+http/cves/2026/CVE-2026-15090.yaml:0303a1c33cd42c153231ef80fae4f6abb9040ddf
 http/cves/2026/CVE-2026-15094.yaml:7b556b112034df5ce5b228800826edc0097f139b
 http/cves/2026/CVE-2026-154269.yaml:e86b5243c6446c9dbac3a439ddc16a30e76cb2ef
 http/cves/2026/CVE-2026-1557.yaml:0e732167c73a846d9eb75d4a1ae5d54609436c32
@@ -8846,6 +8846,7 @@ http/exposed-panels/tigase-xmpp-server.yaml:0da584db7e32a0b713c5f4e420cedf6acf7c
 http/exposed-panels/tikiwiki-cms.yaml:704b82d0aaaf150ecd3074aa7d9211a9f2c865c7
 http/exposed-panels/tiny-file-manager.yaml:76dddd5c7ba05fbeba31ce0cd370b37e9712c049
 http/exposed-panels/tiny-rss-panel.yaml:0f7d8c8e21d45bb0f694d30d96b3b9f49c170d33
+http/exposed-panels/tinyauth-panel.yaml:d034b4f3ee1458bbdcc7c0d926e6b8936fe78968
 http/exposed-panels/tixeo-panel.yaml:b238b4e8a9d243b1a345c3a3a3caceb77b3ccc66
 http/exposed-panels/tooljet-panel.yaml:34b9ce0f800267aef28c9c721271b4e9636bb66a
 http/exposed-panels/tools4ever-ssrpm-panel.yaml:5639f6e0299f9eb8db064aedb235d3e6bdf0df31
@@ -12440,6 +12441,7 @@ http/technologies/getsimple-cms-detect.yaml:babc32fa3ebf7d6a538bcb0cd5e24adb9efa
 http/technologies/gilacms-detect.yaml:40c84da21f0a2cd966851cab8e3c72dc0cc3dc43
 http/technologies/gitbook-detect.yaml:071489322afb5f265959e428bc8fabd90e73dc27
 http/technologies/gitea-detect.yaml:68083a0f8ef9cbd444060c887df42b95d07210e1
+http/technologies/github-enterprise-server-detect.yaml:b8dd88cd0d5d5037b2a002dcde36971684ebfe97
 http/technologies/gladys-assistant-detect.yaml:501b290fd8f5d476e3e70862c74196fd967d6d90
 http/technologies/glitchtip-detect.yaml:2f4e068797fab9f0a2796153b4b60e379e254438
 http/technologies/glpi-status-page.yaml:5bac9d39919245f4cf44b536b487d4af862548da
@@ -15086,7 +15088,7 @@ ssl/traefik-default-certificate.yaml:7e21943df734ff20caf72aa5ae0a0ea7d45080fd
 ssl/untrusted-root-certificate.yaml:bc78917f6ed97df44ec66fd168e6d3d51f2050a9
 ssl/weak-cipher-suites.yaml:a2c5b71896965bcbb458e1d2a5bcf54981301156
 ssl/wildcard-tls.yaml:93487bb9d9c28bf84ae1928887b0dafef67b4117
-templates-checksum.txt:d3b3583c4975e5fff38552478305bf1eb68d0860
+templates-checksum.txt:5c872ec24267d551500eb5e9cf5c418e7aad892f
 websocket/cves/2026/CVE-2026-102489.yaml:e9de5dd64153c300fab2ab856b057bc24e93ad23
 workflows/74cms-workflow.yaml:bb010e767ad32b906153e36ea618be545b4e22d0
 workflows/acrolinx-workflow.yaml:8434089bb55dec3d7b2ebc6a6f340e73382dd0c4
